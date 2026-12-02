@@ -991,7 +991,7 @@ jobs:
           name: build-static-amd64
           path: .build/static
       # Verifies the signatures of the CRI-O bundle, see .github/setup.
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           cosign-release: v3.1.4
       # The token is the one of the download of critest, see
@@ -1103,7 +1103,7 @@ jobs:
       - name: Test installer publication offline
         if: ${{ !matrix.cosign }}
         run: bash .github/test-get-install
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         if: matrix.cosign
         with:
           cosign-release: v3.1.4
