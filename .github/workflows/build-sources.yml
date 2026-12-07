@@ -67,7 +67,7 @@ jobs:
       - run: .github/release-files fetch
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
-          cosign-release: v3.1.4
+          cosign-release: v3.1.6
       - run: .github/release-files binaries
       - run: .github/release-files checksums
       - name: Digests
@@ -117,7 +117,7 @@ jobs:
         run: cp "$PROVENANCE" signatures/sources.intoto.jsonl
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
-          cosign-release: v3.1.4
+          cosign-release: v3.1.6
       - name: Sign
         run: |
           for FILE in "conmonrs-$TAG.tar.gz" sha256sums.txt; do

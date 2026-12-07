@@ -53,22 +53,22 @@ export CI_TAG
 GOLANGCI_LINT_VERSION := v2.15.0
 # The images run pinned by the digest of their index, which a bump of the
 # version updates as well, see dependencies.yaml and verify-digests.
-PRETTIER_VERSION := 3.10.1
-NODE_VERSION := 26.13.1
-NODE_DIGEST := sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5
+PRETTIER_VERSION := 3.10.2
+NODE_VERSION := 26.14.0
+NODE_DIGEST := sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389
 NODE_IMAGE := docker.io/library/node:$(NODE_VERSION)-slim@$(NODE_DIGEST)
 PRETTIER = $(CONTAINER_RUNTIME) run --rm -v $(CURDIR):/w:z -w /w --entrypoint npx \
 	$(NODE_IMAGE) --yes prettier@$(PRETTIER_VERSION)
-ZEITGEIST_VERSION := v0.9.0
+ZEITGEIST_VERSION := v0.11.0
 # The sha256 of the checksums.txt of the release, a bump of the version
 # updates it as well, see .install.zeitgeist.
-ZEITGEIST_CHECKSUMS_SHA256 := 6b509a4f5a81b9c221c224bd55c582896936ec73e639c6a391bfdc7d3ce4ef75
+ZEITGEIST_CHECKSUMS_SHA256 := e3be3fcd2539b1e025b01479052ce50abd5544ca61707be6f951fcc8380e6bc8
 ACTIONLINT_VERSION := v1.7.12
 # The sha256 of the checksums file of the release, a bump of the version
 # updates it as well, see .install.actionlint.
 ACTIONLINT_CHECKSUMS_SHA256 := 433028cf0ba3c42163ea1a668dedce30fcdbe84fe912b1a5e288c006eab8a4f5
-ZIZMOR_VERSION := 1.32.0
-ZIZMOR_DIGEST := sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
+ZIZMOR_VERSION := 1.33.1
+ZIZMOR_DIGEST := sha256:ecd3ffe6158de1322e05a044ed43749bee12b1dccb7e1a7859bc6ac4b2a1c516
 ZIZMOR_IMAGE := ghcr.io/zizmorcore/zizmor:$(ZIZMOR_VERSION)@$(ZIZMOR_DIGEST)
 # Extra zizmor flags, CI passes --format=github for annotations.
 ZIZMOR_FLAGS ?=

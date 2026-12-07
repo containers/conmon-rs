@@ -6,8 +6,8 @@ set -euo pipefail
 # match its checksum in runc.sha256sum of the release, whose own sha256 is
 # pinned here, a bump of the version updates it as well. The runc of the
 # containerd.io package of the runner image in /usr/bin stays untouched.
-RUNC_VERSION=1.5.3
-RUNC_CHECKSUMS_SHA256=65b435cd0d0f6ed1af23f281e5e0f4c418fc1d21b15d948dabba9deaa5bf8519
+RUNC_VERSION=1.6.0
+RUNC_CHECKSUMS_SHA256=52039c1f7c292f8a5458fe23ab73d388bdcd47227c023019304cbe0ad962d30b
 OUTPUT=${1:-/usr/local/bin/runc}
 
 case $(uname -m) in
