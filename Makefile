@@ -55,7 +55,7 @@ GOLANGCI_LINT_VERSION := v2.15.0
 # version updates as well, see dependencies.yaml and verify-digests.
 PRETTIER_VERSION := 3.10.1
 NODE_VERSION := 26.13.1
-NODE_DIGEST := sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc
+NODE_DIGEST := sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5
 NODE_IMAGE := docker.io/library/node:$(NODE_VERSION)-slim@$(NODE_DIGEST)
 PRETTIER = $(CONTAINER_RUNTIME) run --rm -v $(CURDIR):/w:z -w /w --entrypoint npx \
 	$(NODE_IMAGE) --yes prettier@$(PRETTIER_VERSION)
