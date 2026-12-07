@@ -89,9 +89,9 @@ dependencies = [
 
 [[package]]
 name = "capnp-rpc"
-version = "0.28.1"
+version = "0.28.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "978a12ded6dc4f5f3fda51374f03062ba47829aa6c27fda89289f25a297d3974"
+checksum = "ff10001d839238705ddf98759ee3eb3c7c324f362ca20d7da2315f2f106e52ef"
 dependencies = [
  "capnp",
  "capnp-futures",
