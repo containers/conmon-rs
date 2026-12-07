@@ -20,10 +20,10 @@ env:
   CARGO_PROFILE_DEV_DEBUG: line-tables-only
   # The toolchain of the Rust jobs. A new stable release brings new lints,
   # which a bump of this version picks up instead of unrelated pull requests.
-  RUST_VERSION: "1.100.0"
+  RUST_VERSION: "1.100.1"
   # The checksum belongs to the x86_64 Linux release of this version.
-  SHELLCHECK_VERSION: "0.11.0"
-  SHELLCHECK_SHA256: "8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198"
+  SHELLCHECK_VERSION: "0.12.0"
+  SHELLCHECK_SHA256: "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
   # The checksum belongs to the static x86_64 Linux (musl) release of this
   # version, see make lint-links.
   LYCHEE_VERSION: "0.24.2"
@@ -266,14 +266,14 @@ jobs:
         id: node
         if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         with:
-          node-version: 26.13.1
+          node-version: 26.14.0
       # prettier has no dependencies, npm checks it against the integrity of
       # the registry.
       - name: Prettier
         if: ${{ !cancelled() && steps.node.outcome == 'success' }}
         run: npx --yes "prettier@$PRETTIER_VERSION" --check .
         env:
-          PRETTIER_VERSION: 3.10.1
+          PRETTIER_VERSION: 3.10.2
       # The static binary, which the tarball has in a directory of its name.
       - name: Install lychee
         id: lychee
@@ -324,9 +324,9 @@ jobs:
       # cargo deny only reads the metadata of the workspace, which the cargo
       # of the runner image does.
       - name: Install cargo-deny
-        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
         with:
-          tool: cargo-deny@0.21.0
+          tool: cargo-deny@0.22.3
           fallback: none
       - run: make verify-deny
 
@@ -550,10 +550,10 @@ jobs:
       # install-action, a version without one fails instead of falling back to
       # cargo-binstall. See dependencies.yaml.
       - name: Install cargo-llvm-cov and cargo-nextest
-        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
         with:
           tool: |
-            cargo-llvm-cov@0.9.1
+            cargo-llvm-cov@0.9.4
             cargo-nextest@0.9.152
           fallback: none
       # The default features are what gets shipped, the tracing feature covers
@@ -680,7 +680,7 @@ jobs:
           path: /tmp/conmon-apt-debs
           key: ${{ steps.debs-key.outputs.prefix }}${{ steps.install.outputs.debs }}
       - name: Install cargo-nextest
-        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
         with:
           tool: cargo-nextest@0.9.152
           fallback: none
@@ -883,9 +883,9 @@ jobs:
           components: llvm-tools-preview
           save-if: ${{ env.SAVE_CACHE }}
       - name: Install cargo-llvm-cov
-        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
         with:
-          tool: cargo-llvm-cov@0.9.1
+          tool: cargo-llvm-cov@0.9.4
           fallback: none
       # The environment makes the build instrumented and every server process
       # write its profile on exit, into the target directory. The servers of
@@ -993,7 +993,7 @@ jobs:
       # Verifies the signatures of the CRI-O bundle, see .github/setup.
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
-          cosign-release: v3.1.4
+          cosign-release: v3.1.6
       # The token is the one of the download of critest, see
       # .github/download-release.
       - run: .github/setup
@@ -1106,7 +1106,7 @@ jobs:
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         if: matrix.cosign
         with:
-          cosign-release: v3.1.4
+          cosign-release: v3.1.6
       # The token keeps the marker check clear of the rate limit.
       - run: scripts/get
         env:

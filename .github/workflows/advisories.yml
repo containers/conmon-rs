@@ -23,9 +23,9 @@ jobs:
       # Only the advisories, the other checks of cargo-deny depend on the
       # sources alone, which the ci workflow checks. See verify-deny there.
       - name: Install cargo-deny
-        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
         with:
-          tool: cargo-deny@0.21.0
+          tool: cargo-deny@0.22.3
           fallback: none
       - run: make verify-deny DENY_CHECKS=advisories
 

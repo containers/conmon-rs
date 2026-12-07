@@ -65,7 +65,7 @@ minimize)
     mkdir -p artifacts "$SEEDS"
     rm -rf minimized
     mkdir minimized
-    cp -r "$SEEDS/." minimized
+    cp -R "$SEEDS/." minimized
     "${TIMEOUT[@]}" "$MINIMIZE_TIMEOUT" \
         "$BINARY" "${LIMITS[@]}" -artifact_prefix=artifacts/ -merge=1 minimized corpus
     find "$SEEDS" -type f -printf '%f\0' | (cd minimized && xargs -0r rm --)

@@ -11,7 +11,7 @@ updates:
       time: "11:00"
     cooldown:
       default-days: 7
-      semver-patch-days: 3
+      semver-patch-days: 3 # zizmor: ignore[dependabot-cooldown]
     open-pull-requests-limit: 10
     labels:
       - "release-note-none"
@@ -52,11 +52,13 @@ updates:
           - minor
           - patch
   # The Go dependencies follow CRI-O, which vendors the client, so only
-  # security updates get opened.
+  # security updates get opened, which skip the cooldown.
   - package-ecosystem: gomod
     directory: "/"
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 0
     labels:
       - "release-note-none"
