@@ -259,7 +259,7 @@ jobs:
           ZIZMOR_FLAGS: --format=github
       - name: Typos
         if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
-        uses: crate-ci/typos@276087d9a4f06398b3e04825487805e2d7375888 # v1.52.2
+        uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # v1.53.0
         with:
           config: .github/typos.toml
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
