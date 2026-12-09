@@ -14,12 +14,24 @@ dependencies:
         match: "^Version:"
 
   - name: go
-    version: 1.27.2
+    version: 1.27.3
     refPaths:
       - path: go.mod
         match: ^go
       - path: pkg/client/integration/go.mod
         match: ^go
+
+  # The Go which CI builds and tests with, setup-go reads the toolchain
+  # directive. Unlike the go version above it does not apply to the modules
+  # which require the client, so it can be the latest patch release, which
+  # has the security fixes of the standard library.
+  - name: go-toolchain
+    version: 1.27.5
+    refPaths:
+      - path: go.mod
+        match: ^toolchain go
+      - path: pkg/client/integration/go.mod
+        match: ^toolchain go
 
   - name: golangci-lint
     version: 2.15.0
@@ -105,7 +117,7 @@ dependencies:
   # dated nightlies, so bump it together with the stable rust version above to
   # a recent nightly with which the build-fuzz job passes.
   - name: rust-nightly
-    version: 2026-11-12
+    version: 2026-12-08
     scheme: alpha
     refPaths:
       - path: .github/workflows/fuzz.yml
@@ -260,7 +272,7 @@ dependencies:
   # could check. Bump it to the pseudo-version of a newer commit, which `go
   # list -m golang.org/x/exp@latest` prints.
   - name: gorelease
-    version: 0.0.0-20261118215729-2791e4028fd4
+    version: 0.0.0-20261206190424-7640f1e0f9bf
     refPaths:
       - path: Makefile
         match: "GORELEASE_VERSION :="
@@ -300,7 +312,7 @@ dependencies:
         match: vexctl@v
 
   - name: alpine
-    version: 3.24
+    version: 3.25
     refPaths:
       - path: .github/workflows/build-static.yml
         match: "alpine:"
