@@ -324,7 +324,7 @@ jobs:
       # cargo deny only reads the metadata of the workspace, which the cargo
       # of the runner image does.
       - name: Install cargo-deny
-        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2.90.17
         with:
           tool: cargo-deny@0.22.3
           fallback: none
@@ -550,7 +550,7 @@ jobs:
       # install-action, a version without one fails instead of falling back to
       # cargo-binstall. See dependencies.yaml.
       - name: Install cargo-llvm-cov and cargo-nextest
-        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2.90.17
         with:
           tool: |
             cargo-llvm-cov@0.9.4
@@ -680,7 +680,7 @@ jobs:
           path: /tmp/conmon-apt-debs
           key: ${{ steps.debs-key.outputs.prefix }}${{ steps.install.outputs.debs }}
       - name: Install cargo-nextest
-        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2.90.17
         with:
           tool: cargo-nextest@0.9.152
           fallback: none
@@ -883,7 +883,7 @@ jobs:
           components: llvm-tools-preview
           save-if: ${{ env.SAVE_CACHE }}
       - name: Install cargo-llvm-cov
-        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2.90.17
         with:
           tool: cargo-llvm-cov@0.9.4
           fallback: none

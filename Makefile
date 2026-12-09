@@ -74,7 +74,7 @@ ZIZMOR_IMAGE := ghcr.io/zizmorcore/zizmor:$(ZIZMOR_VERSION)@$(ZIZMOR_DIGEST)
 ZIZMOR_FLAGS ?=
 # gorelease has no releases, the version is a commit of golang.org/x/exp,
 # see dependencies.yaml.
-GORELEASE_VERSION := v0.0.0-20261118215729-2791e4028fd4
+GORELEASE_VERSION := v0.0.0-20261206190424-7640f1e0f9bf
 GRYPE_VERSION := v0.122.1
 GRYPE_DIGEST := sha256:661583704a253c0448ed63998b5ea2cd9d5a76ee71eedc4aed439b8ce3e93a1c
 GRYPE_IMAGE := docker.io/anchore/grype:$(GRYPE_VERSION)@$(GRYPE_DIGEST)
