@@ -16,10 +16,10 @@ require (
 	github.com/sirupsen/logrus v1.10.2
 	go.podman.io/common v0.70.0
 	go.podman.io/storage v1.65.1
-	golang.org/x/sys v0.50.0
+	golang.org/x/sys v0.51.0
 	k8s.io/apimachinery v0.37.3
 	k8s.io/client-go v0.37.3
-	k8s.io/streaming v0.37.3
+	k8s.io/streaming v0.37.4
 )
 
 require (
